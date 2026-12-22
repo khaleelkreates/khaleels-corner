@@ -30,7 +30,7 @@ export function sanitySettings(env=process.env){
 }
 export async function loadSanityPosts({env=process.env,fetchImpl=fetch}={}){
  const {projectId,dataset}=sanitySettings(env);
- const query=`*[_type == "reflection" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]{_id,title,"slug":slug.current,category,excerpt,body,richBody,date,order,featured,"coverImageUrl":coverImage.asset->url,"imageAlt":coverImage.alt,"imageCaption":coverImage.caption}`;
+ const query=`*[_type == "reflection" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]{_id,_createdAt,title,"slug":slug.current,category,excerpt,body,richBody,date,order,featured,"coverImageUrl":coverImage.asset->url,"imageAlt":coverImage.alt,"imageCaption":coverImage.caption}`;
  const url=new URL(`https://${projectId}.api.sanity.io/v${API_VERSION}/data/query/${dataset}`);url.searchParams.set('query',query);url.searchParams.set('perspective','published');
  // Anonymous API reads cannot see drafts. Never pass a draft-reading token to the site build.
  const response=await fetchImpl(url,{signal:AbortSignal.timeout(30000),cache:'no-store'});

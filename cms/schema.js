@@ -17,7 +17,7 @@ export const reflection=defineType({
      annotations:[{name:'link',title:'Link',type:'object',fields:[{name:'href',title:'Web address',type:'url',validation:r=>r.required().uri({scheme:['http','https']})}]}]}}]}),
   defineField({name:'coverImage',title:'Story cover photograph',type:'image',description:'Optional. Shown on the story card, featured story and article page. Uploaded covers display in full. Use Preview article to check the image and caption. Add a short image description before publishing.',fields:[defineField({name:'alt',title:'Describe the image',type:'string',validation:r=>r.custom((value,context)=>context.parent?.asset&&!value?.trim()?'Describe the image before publishing.':true)}),defineField({name:'caption',title:'Caption or credit',type:'string'})]}),
   defineField({name:'date',title:'Publication date (optional)',type:'date',description:'Leave blank for older pieces whose original date is unknown. This is a label; it does not schedule publication.'}),
-  defineField({name:'featured',title:'Feature on the homepage',type:'boolean',initialValue:false,description:'Select one lead story. If several are selected, the first in reading order is used.'}),
+  defineField({name:'featured',title:'Legacy featured flag',type:'boolean',hidden:true,readOnly:true,description:'The newest article now leads the homepage automatically.'}),
   defineField({name:'order',title:'Archive order',type:'number',initialValue:0,description:'For undated articles: lower numbers come first.'})
  ],
  preview:{select:{title:'title',subtitle:'category',media:'coverImage'}},

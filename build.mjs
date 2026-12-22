@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {enhanceOutput} from './seo.mjs';
 import {loadPosts} from './content-source.mjs';
+import {compareArticlesNewestFirst} from './article-order.mjs';
 import siteConfig from './site-config.json' with {type:'json'};
 import {withCovers} from './covers.mjs';
 import {renderBookshelf} from './bookshelf.mjs';
@@ -14,7 +15,7 @@ process.env.SITE_URL ||= siteConfig.siteUrl;
 const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'dist');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const posts=withCovers(await loadPosts(root));
-posts.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||a.order-b.order||a.slug.localeCompare(b.slug));
+posts.sort(compareArticlesNewestFirst);
 // An empty CMS is valid: hiding the final article must also rebuild successfully.
 // Clean only this project's resolved build output: a stale page must not survive an unpublish.
 if(path.dirname(out)!==root||path.basename(out)!=='dist')throw Error('Unsafe output directory');
@@ -27,7 +28,7 @@ function page(title,description,body,base='',route=''){const origin=process.env.
 const link=p=>`posts/${p.slug}.html`;
 const excerpt=p=>p.excerpt||p.body.split('\n').find(Boolean);
 const date=p=>p.date?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Lagos'}).format(new Date(p.date+'T12:00:00Z')):'FROM THE STATUS ARCHIVE';
-const featured=posts.find(p=>p.featured==='true')||posts[0];
+const featured=posts[0];
 const notePost=posts.find(p=>p.slug==='locked-in-kpa')||featured;
 function coverSize(p){const size=p.coverImageUrl?.match(/-(\d+)x(\d+)\.[a-z0-9]+$/i);return size?`width="${size[1]}" height="${size[2]}" data-uploaded-cover`:'width="1200" height="800"';}
 function photo(p,{base='',className='',eager=false,decorative=false,article=false}={}){const source=p.coverImageUrl||(p.image?base+p.image:null);if(!source)return '';let url=source,responsive='';if(p.coverImageUrl){const make=w=>{const u=new URL(source);u.searchParams.set('w',String(w));u.searchParams.set('q','76');u.searchParams.set('auto','format');u.searchParams.set('fit','max');return u.href;};url=make(article?1200:800);responsive='srcset="'+[400,640,960,1400].map(w=>esc(make(w))+' '+w+'w').join(', ')+'" sizes="'+(article?'(max-width: 740px) 100vw, 700px':'(max-width: 600px) calc(100vw - 40px), (max-width: 1000px) 45vw, 420px')+'"';}return '<img class="'+className+'" src="'+esc(url)+'" '+responsive+' alt="'+(decorative?'':esc(p.imageAlt||''))+'" '+coverSize(p)+' loading="'+(eager?'eager':'lazy')+'" decoding="async" '+(eager?'fetchpriority="high"':'')+'>';}

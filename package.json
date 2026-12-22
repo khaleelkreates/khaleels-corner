@@ -5,7 +5,7 @@
   "description": "Khaleel's personal journal, with a Finesse Labs coming-soon page",
   "scripts": {
     "build": "node build.mjs && node build-admin.mjs",
-    "test": "node verify.mjs && node verify-cms.mjs && node verify-market.mjs && node verify-comments.mjs && node verify-bookshelf.mjs",
+    "test": "node verify.mjs && node verify-cms.mjs && node verify-market.mjs && node verify-comments.mjs && node verify-bookshelf.mjs && node verify-article-order.mjs",
     "preview": "node serve.mjs",
     "cms:dev": "npm --prefix cms run dev",
     "cms:build": "npm --prefix cms run build"
