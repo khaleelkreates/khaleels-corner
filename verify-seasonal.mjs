@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {isActive,lagosDate,colours,contrast,validDate} from './assets/seasonal-core.mjs';
+const c={enabled:true,heading:'Eid Mubarak',startDate:'2026-12-22',endDate:'2026-12-25'};
+assert.equal(lagosDate(new Date('2026-12-21T23:30:00Z')),'2026-12-22');
+assert.equal(isActive(c,new Date('2026-12-21T23:30:00Z')),true);
+assert.equal(isActive(c,new Date('2026-12-25T22:59:59Z')),true);
+assert.equal(isActive(c,new Date('2026-12-25T23:00:00Z')),false);
+assert.equal(isActive({...c,enabled:false}),false);
+assert.equal(isActive({...c,startDate:'2026-02-30'}),false);
+assert.equal(validDate('2026-02-30'),false);
+assert.equal(isActive({...c,endDate:'2026-12-21'},new Date('2026-12-22T12:00:00Z')),false);
+const colors=colours({background:'#ffffff',foreground:'#eeeeee',accent:'url(bad)'});
+assert.ok(contrast(colors.background,colors.foreground)>=4.5);
+assert.equal(colors.accent,'#D4B272');
+console.log('PASS seasonal dates, Lagos timezone, disabled state and colour contrast.');

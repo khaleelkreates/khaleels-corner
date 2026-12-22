@@ -1,6 +1,7 @@
 import {defineConfig} from 'sanity';
 import {structureTool} from 'sanity/structure';
 import {reflection} from './schema.js';
+import {seasonalExperience} from './seasonal-schema.js';
 import {marketListing,storyComment} from './community-schema.js';
 import {PreviewAction,nameAction} from './actions.js';
 import project from './project.json' with {type:'json'};
@@ -12,10 +13,11 @@ export default defineConfig({
   S.listItem().title('All articles · Add / Edit').child(S.documentTypeList('reflection').title('Your articles')),
   S.listItem().title('Corner Market · Add / Edit').child(S.documentTypeList('marketListing')),
   S.listItem().title('Story comments · View / Hide').child(S.documentTypeList('storyComment')),
+  S.listItem().title('Seasonal greeting · Configure').child(S.document().schemaType('seasonalExperience').documentId('seasonalExperience')),
   S.divider(),
   S.listItem().title('Published articles').child(S.documentList().title('Published · switch to Published to Hide').filter('_type == "reflection" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))')),
   S.listItem().title('Drafts and unpublished edits').child(S.documentList().title('Drafts · saved automatically').filter('_type == "reflection" && _id in path("drafts.**")'))
  ])})],
- schema:{types:[reflection,marketListing,storyComment],templates:templates=>templates.filter(item=>item.schemaType!=='storyComment')},
+ schema:{types:[reflection,marketListing,storyComment,seasonalExperience],templates:templates=>templates.filter(item=>item.schemaType!=='storyComment'&&item.schemaType!=='seasonalExperience')},
  document:{actions:(prev,ctx)=>ctx.schemaType==='reflection'?[...prev.map(a=>a.action==='publish'?nameAction(a,'Publish / Update website'):a.action==='unpublish'?nameAction(a,'Hide article (Unpublish)'):a),PreviewAction]:prev}
 });
