@@ -21,7 +21,7 @@ Turn off **Enable seasonal greeting** and publish. The end date also hides the r
 
 ## Examples
 
-Use “Compliments of the season” with a gift symbol and sparkles, “Eid Mubarak” with a moon and no animation, or a birthday message with confetti. Avoid placing essential information only in the animation. Visitors who request reduced motion see the ribbon without animated decoration.
+Use “Compliments of the season” with a gift symbol and sparkles, “Eid Mubarak” with a moon and no animation, or a birthday message with confetti. Avoid placing essential information only in the animation. Animations continue while the ribbon is visible. Visitors can pause or resume them using the ribbon control. The choice is saved in their browser. Visitors who request reduced motion see the ribbon without animated decoration.
 
 ## Development and recovery
 

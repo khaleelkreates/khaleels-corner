@@ -45,6 +45,24 @@ function render(c){
  const icon=document.createElement('span');icon.className='seasonal-symbol';icon.setAttribute('aria-hidden','true');icon.textContent=symbols[c.symbol]??symbols.sparkle;
  const title=document.createElement('span');title.className='seasonal-title';title.textContent=c.heading;
  inner.append(icon,title);
+ if(animation!=='none'){
+  const motion=button('','Pause animation',()=>{
+   const paused=ribbon.dataset.motion!=='paused';
+   ribbon.dataset.motion=paused?'paused':'playing';
+   write('corner-seasonal-motion',paused?'paused':'playing');
+   updateMotion();
+  });
+  motion.className='seasonal-motion';
+  function updateMotion(){
+   const paused=ribbon.dataset.motion==='paused';
+   motion.textContent=paused?'▶':'Ⅱ';
+   motion.setAttribute('aria-label',paused?'Resume animation':'Pause animation');
+   motion.title=paused?'Resume animation':'Pause animation';
+  }
+  ribbon.dataset.motion=read('corner-seasonal-motion')==='paused'?'paused':'playing';
+  updateMotion();inner.append(motion);
+ }
+
  if(c.greetingEnabled&&typeof c.greeting==='string'&&c.greeting.trim()){
   dialog=document.createElement('dialog');dialog.className='seasonal-dialog';dialog.setAttribute('aria-labelledby','seasonal-dialog-title');
   const heading=document.createElement('h2');heading.id='seasonal-dialog-title';heading.textContent=c.heading;
