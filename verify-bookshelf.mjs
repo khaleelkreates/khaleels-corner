@@ -15,3 +15,13 @@ assert.ok(!html.includes('javascript:'));
 console.log('PASS bookshelf: unique book anchors, covers, previews, search and accessible controls.');
 
 assert.ok(fs.readFileSync(new URL('./dist/bookshelf.html',import.meta.url),'utf8').includes('href="bookshelf.css"'),'Bookshelf stylesheet is linked');
+
+const {isMarketUnavailable}=await import('./market-source.mjs');
+const marketEnv={MARKET_SUPABASE_URL:'https://example.supabase.co'};
+assert.equal(isMarketUnavailable({status:521},marketEnv),true);
+assert.equal(isMarketUnavailable({status:503},marketEnv),true);
+assert.equal(isMarketUnavailable({cause:{code:'ENOTFOUND',hostname:'example.supabase.co'}},marketEnv),true);
+assert.equal(isMarketUnavailable({cause:{code:'ENOTFOUND',hostname:'other.example'}},marketEnv),false);
+assert.equal(isMarketUnavailable({status:401},marketEnv),false);
+assert.equal(isMarketUnavailable({status:403},marketEnv),false);
+console.log('PASS market outage classification: temporary failures only.');

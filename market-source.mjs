@@ -19,3 +19,12 @@ export async function loadMarket(starters, env=process.env) {
  }
  return listings;
 }
+
+/** Only use the public snapshot for a temporary market service outage. */
+export function isMarketUnavailable(error, env=process.env) {
+ if ([502,503,504,520,521,522,523,524].includes(error?.status)) return true;
+ let host;
+ try { host=new URL(env.MARKET_SUPABASE_URL).hostname; } catch { return false; }
+ const cause=error?.cause;
+ return cause?.hostname===host && ['ENOTFOUND','EAI_AGAIN','ECONNRESET','ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT'].includes(cause.code);
+}

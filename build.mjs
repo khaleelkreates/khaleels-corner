@@ -9,7 +9,7 @@ import {withCovers} from './covers.mjs';
 import {renderBookshelf} from './bookshelf.mjs';
 import {renderArticle} from './reading-text.mjs';
 import {starterListings, marketPage, marketInvite, commentSection, icon} from './market.mjs';
-import {loadMarket} from './market-source.mjs';
+import {loadMarket,isMarketUnavailable} from './market-source.mjs';
 process.env.SITE_URL ||= siteConfig.siteUrl;
 const root=path.dirname(fileURLToPath(import.meta.url)),out=path.join(root,'dist');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -41,10 +41,10 @@ let marketSnapshotUsed=false;
 let market;
 try { market=await loadMarket(starterListings); }
 catch(error) {
- if(error.cause?.code!=='ENOTFOUND' || error.cause?.hostname!=='fpoxrlsnlszyoslhpfor.supabase.co') throw error;
+ if(!isMarketUnavailable(error)) throw error;
  marketSnapshotUsed=true;
  market=[];
- console.warn('Supabase DNS unavailable; retaining the last public market snapshot.');
+ console.warn('Market service unavailable; retaining the last public market snapshot.');
 }
 fs.writeFileSync(path.join(out,'market.html'),page('The Corner Market — Khaleel’s Corner','Meet the small businesses featured on Khaleel’s Corner.',header('','market')+marketPage(market,process.env.MARKET_OWNER_WHATSAPP)+footer(''),'','market.html'));
 
