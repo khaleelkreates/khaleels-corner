@@ -1,9 +1,21 @@
-import {createHmac, randomUUID} from 'node:crypto';
+import {createHash, createHmac, randomUUID, timingSafeEqual} from 'node:crypto';
 import {sanitySettings, API_VERSION} from '../content-source.mjs';
 
 const project = sanitySettings();
 const api = `https://${project.projectId}.api.sanity.io/v${API_VERSION}/data`;
 const token = process.env.SANITY_COMMENTS_TOKEN;
+
+// "Khaleel", " KHALEEL ", "K.h.a.l.e.e.l" and "Khaleel 👑" are reserved.
+// Longer names such as "Khaleel's wife" or "Khaleel babe" are allowed.
+const isReservedName = (name='') => String(name).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')==='khaleel';
+const withAdminFlag = (comment) => ({...comment,isAdmin:isReservedName(comment.signature||'')});
+function hasAdminKey(req) {
+ const expected = process.env.ADMIN_COMMENT_KEY;
+ const given = req.headers['x-admin-key'];
+ if (!expected || typeof given!=='string') return false;
+ const hash = value => createHash('sha256').update(value).digest();
+ return timingSafeEqual(hash(given),hash(expected));
+}
 
 async function query(groq, values) {
  const url = new URL(api + '/query/' + project.dataset);
@@ -32,13 +44,14 @@ export default async function handler(req,res) {
    if(!exists) return res.status(404).json({error:'Story unavailable'});
    const rows=roots.flatMap(({replies,...root})=>[root,...replies]);
    res.setHeader('Cache-Control','public, max-age=0, s-maxage=30');
-   return res.status(200).json({rows});
+   return res.status(200).json({rows:rows.map(withAdminFlag)});
   }
   const origin = req.headers.origin;
   if (!origin || new URL(origin).host!==req.headers.host || !/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')) return res.status(403).json({error:'Invalid origin'});
   const {message,signature='',website='',parentId=null} = req.body || {};
   if (website || typeof message!=='string' || !message.trim() || message.length>1200 || typeof signature!=='string' || signature.length>40) return res.status(400).json({error:'Invalid comment'});
   if(parentId!==null && (typeof parentId!=='string'||!/^comment-[a-f0-9-]{36}$/.test(parentId))) return res.status(400).json({error:'Invalid reply'});
+  if(isReservedName(signature)&&!hasAdminKey(req)) return res.status(403).json({error:'This nickname is reserved for the admin.'});
   const {exists,parent}=await query(`{
    "exists":defined(*[_type=="reflection" && slug.current==$story][0]._id),
    "parent":*[_type=="storyComment" && _id==$parentId && story==$story && hidden!=true][0]{"id":_id,parentId,signature}
@@ -59,7 +72,7 @@ export default async function handler(req,res) {
   });
   if(response.status===409) return res.status(429).json({error:'Please wait before posting again'});
   if(!response.ok) throw Error('Comment write failed');
-  return res.status(201).json({comment});
+  return res.status(201).json({comment:withAdminFlag(comment)});
  } catch {
   return res.status(503).json({error:'Comments unavailable'});
  }
