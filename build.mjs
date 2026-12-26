@@ -86,7 +86,7 @@ if(process.env.YEARBOOK_PUBLISH==='true'&&process.env.VERCEL_ENV!=='preview'){
   }
   const homeFile=path.join(out,'index.html');let homeHtml=fs.readFileSync(homeFile,'utf8');
   const latest=[...editions].sort((a,b)=>b.year-a.year)[0];
-  const invite='<section class="yearbook-invite"><div><p class="eyebrow">The Corner yearbook</p><h2>'+esc(latest.title||latest.year+' in Review')+'</h2><p>Revisit the stories, moments and ideas that shaped the year.</p><a href="year-in-review/'+latest.year+'.html">Explore the year ↗</a></div>'+(latest.year===2026?'<img src="year-in-review/writer-cover-2026.jpg" alt="" width="1100" height="1100" loading="lazy">':'')+'</section>';
+  const invite='<section class="yearbook-invite"><div class="yearbook-invite-copy"><p class="eyebrow">'+esc(latest.coverLabel||'The year, with receipts.')+'</p><h2>'+esc(latest.title||latest.year+' in Review')+'</h2><p>Revisit the stories, moments and ideas that shaped the year.</p><a href="year-in-review/'+latest.year+'.html">Explore the year ↗</a></div>'+(latest.year===2026?'<div class="yearbook-invite-art"><img src="year-in-review/writer-cover-2026.jpg" alt="" width="1100" height="1100" loading="lazy"></div>':'')+'</section>';
   homeHtml=homeHtml.replace('<section class="journal" id="journal">',invite+'<section class="journal" id="journal">');
   homeHtml=homeHtml.replace('</head>','<link rel="stylesheet" href="year-in-review/invite.css"></head>');
   fs.writeFileSync(homeFile,homeHtml);
