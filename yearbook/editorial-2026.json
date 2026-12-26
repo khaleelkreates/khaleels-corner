@@ -1,0 +1,58 @@
+{
+  "year": 2026,
+  "enabled": false,
+  "title": "2026 in Review",
+  "subtitle": "A year of figuring things out",
+  "introduction": "Some years leave you with more questions than answers. 2026 gave this little corner a bit of everything, from love and Lagos wahala to the work of becoming. Before we turn the page, let’s look back.",
+  "chapters": {
+    "love": {
+      "title": "Love, Lagos and everything in between",
+      "text": "Love is an interesting subject. Even more interesting when Lagos gets involved. These stories explored affection, expectations and the funny realities of finding connection."
+    },
+    "life": {
+      "title": "Life, as it came",
+      "text": "Happiness. Time. Letting go. Self-worth. A reminder that none of us has everything figured out."
+    },
+    "growth": {
+      "title": "The business of becoming",
+      "text": "Ambition, discipline, patience and focus all found their way into these pages. Each story asks what it takes to turn intention into action."
+    }
+  },
+  "beyond": "I didn’t begin the year knowing exactly what I wanted this corner to become. I had thoughts to explore and stories to tell. Somewhere between drafts and published articles, this little corner began to take shape.",
+  "note": "To everyone who stopped by to read, shared a link, sent a message, disagreed with an opinion or simply took a moment to engage with something published here, thank you.\n\nAnd to those who have been quietly reading without saying a word, I see you. Well, technically, I don’t. 😂 But you are appreciated all the same.",
+  "closing": "We don’t have everything figured out. We probably never will. But there’s always something to learn, something to improve and another story worth telling.\n\nHere’s to becoming a little better than we were yesterday. 🥂",
+  "captions": {
+    "nothing-i-just-like-you": "A quiet moment of just sitting close, talking and enjoying the affection in the ordinary.",
+    "love-for-lagos": "Finding love is hard enough. Lagos adds its own wonderfully complicated mathematics.",
+    "the-girl-in-my-dreams": "A girl to dream about, and a life to build, share the same page.",
+    "happiness-is-free": "What does happiness cost when the thing we’re chasing keeps moving?",
+    "life-don-already-start": "The next milestone can wait. Life is already happening while we make plans.",
+    "its-everyones-first-time": "A little grace for everyone learning how to live for the first time.",
+    "time-leaves-clues": "The small changes we notice over time can tell us more than we expected.",
+    "let-it-go": "A past attachment can matter deeply and still be ready to release.",
+    "if-you-like-no-rate-yourself": "Being a work in progress doesn’t take away your worth.",
+    "i-am-proud-of-you": "A reminder to recognise the effort and little wins that often go unseen.",
+    "sometimes-you-just-have-to-reroute": "A changed route can still lead toward the same ambition.",
+    "que-sera": "What is meant to be can still require us to move our legs.",
+    "delay-is-not-denial": "Patience has its place, and so does taking the next step.",
+    "no-reward-for-suffer-head": "Hard work need not mean making everything harder than it needs to be.",
+    "not-everything-needs-an-audience": "A look at the difference between seeking perspective and seeking validation.",
+    "locked-in-kpa": "A decision to focus can begin today, without waiting for a new calendar.",
+    "dont-put-all-your-eggs-in-one-basket": "Keeping every option open can leave your most important ambition short of attention.",
+    "how-bad-do-you-want-it": "Reading, practice and the ordinary work behind the growth we admire."
+  },
+  "finesse": {
+    "enabled": true,
+    "title": "Finesse Labs",
+    "timing": "Looking towards 2027",
+    "introduction": "What if business and finance lessons came with characters, plot twists and a little Lagos wahala?\n\nFinesse Labs is an upcoming comic series exploring business, finance and accounting standards through stories. It’s for finance students, technology enthusiasts, business owners and anyone ready to take their personal finances seriously.",
+    "topics": [
+      "Business",
+      "Finance",
+      "Accounting standards",
+      "Personal finance",
+      "Technology"
+    ],
+    "status": "In development · 2027 is a possibility, launch date to be confirmed"
+  }
+}

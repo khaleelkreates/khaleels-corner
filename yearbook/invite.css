@@ -1,0 +1,8 @@
+.yearbook-invite{margin:clamp(24px,5vw,70px) 6%;padding:clamp(22px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;background:radial-gradient(ellipse at 90% 10%,#345a43,#15392d 68%);border:1px solid #69815e;border-radius:20px;color:#faf4e5;overflow:hidden}
+.yearbook-invite .eyebrow{color:#e5c78a}
+.yearbook-invite h2{font:400 clamp(34px,5vw,70px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:10px 0}
+.yearbook-invite p:not(.eyebrow){max-width:540px;color:#e0e5d5;font:clamp(16px,2vw,22px)/1.5 Georgia,serif}
+.yearbook-invite a{display:inline-flex;align-items:center;gap:8px;background:#dfc080;color:#17372a;border-radius:24px;padding:10px 17px;font-weight:650;text-decoration:none}
+.yearbook-invite a:focus-visible{outline:3px solid #fff4d6;outline-offset:4px}
+.yearbook-invite img{display:block;width:clamp(100px,18vw,225px);aspect-ratio:1;object-fit:cover;border:1px solid #dfc080;border-radius:8px;box-shadow:5px 7px 0 #997742;transform:rotate(4deg)}
+@media(max-width:550px){.yearbook-invite{grid-template-columns:1fr;gap:16px}.yearbook-invite img{width:120px;grid-row:1;justify-self:start}}

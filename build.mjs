@@ -8,6 +8,8 @@ import {compareArticlesNewestFirst} from './article-order.mjs';
 import siteConfig from './site-config.json' with {type:'json'};
 import {withCovers} from './covers.mjs';
 import {renderBookshelf} from './bookshelf.mjs';
+import {renderYearbook,loadPublishedYearbooks} from './yearbook.mjs';
+import {writeOriginalSoundtrack} from './yearbook/compose-original.mjs';
 import {renderArticle} from './reading-text.mjs';
 import {starterListings, marketPage, marketInvite, commentSection, icon} from './market.mjs';
 import {loadMarket,isMarketUnavailable} from './market-source.mjs';
@@ -70,7 +72,27 @@ for(const p of posts.filter(p=>p.image)){if(!/^images\/[a-zA-Z0-9._/-]+\.(png|jp
 fs.mkdirSync(path.join(out,'writer'),{recursive:true});
 fs.writeFileSync(path.join(out,'writer.html'),page('Meet Khaleel · Put me on, abeg! — Khaleel’s Corner','A little bit of everything. A lot of curiosity. Explore Khaleel’s writing, creative work, teaching and professional interests.',header('','writer')+writerHub()+footer(''),'','writer.html'));
 for(const d of departments)fs.writeFileSync(path.join(out,'writer',d.slug+'.html'),page(d.title+' — Khaleel’s Corner',d.line,header('../','writer')+departmentPage(d)+footer('../'),'../','writer/'+d.slug+'.html'));
-enhanceOutput({out,posts,shops:market.filter(shop=>shop.id),extraPages:['writer.html',...departments.map(d=>'writer/'+d.slug+'.html')]});
+const yearbookPages=[];
+// Public editions require an explicit deployment flag and a published, enabled edition.
+if(process.env.YEARBOOK_PUBLISH==='true'&&process.env.VERCEL_ENV!=='preview'){
+ const editions=await loadPublishedYearbooks();
+ if(editions.length){
+  const dir=path.join(out,'year-in-review');fs.mkdirSync(dir,{recursive:true});
+  for(const asset of ['yearbook.css','yearbook.js','yearbook-sound.js','writer-cover-2026.jpg','invite.css'])fs.copyFileSync(path.join(root,'yearbook',asset),path.join(dir,asset));
+  if(editions.some(e=>e.year===2026))writeOriginalSoundtrack(path.join(dir,'recap-original.wav'));
+  for(const edition of editions){
+   const year=edition.year,route='year-in-review/'+year+'.html';
+   fs.writeFileSync(path.join(out,route),renderYearbook(posts,edition,{origin:process.env.SITE_URL.replace(/\/$/,''),audio:year===2026}));yearbookPages.push(route);
+  }
+  const homeFile=path.join(out,'index.html');let homeHtml=fs.readFileSync(homeFile,'utf8');
+  const latest=[...editions].sort((a,b)=>b.year-a.year)[0];
+  const invite='<section class="yearbook-invite"><div><p class="eyebrow">The Corner yearbook</p><h2>'+esc(latest.title||latest.year+' in Review')+'</h2><p>Revisit the stories, moments and ideas that shaped the year.</p><a href="year-in-review/'+latest.year+'.html">Explore the year ↗</a></div>'+(latest.year===2026?'<img src="year-in-review/writer-cover-2026.jpg" alt="" width="1100" height="1100" loading="lazy">':'')+'</section>';
+  homeHtml=homeHtml.replace('<section class="journal" id="journal">',invite+'<section class="journal" id="journal">');
+  homeHtml=homeHtml.replace('</head>','<link rel="stylesheet" href="year-in-review/invite.css"></head>');
+  fs.writeFileSync(homeFile,homeHtml);
+ }
+}
+enhanceOutput({out,posts,shops:market.filter(shop=>shop.id),extraPages:[...yearbookPages,'writer.html',...departments.map(d=>'writer/'+d.slug+'.html')]});
 if(marketSnapshotUsed && fs.existsSync(path.join(out,'sitemap.xml'))){
  const file=path.join(out,'sitemap.xml');
  const xml=fs.readFileSync(file,'utf8');
