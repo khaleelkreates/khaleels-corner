@@ -32,19 +32,12 @@
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const c=canvas.getContext('2d');
   const bg=c.createLinearGradient(0,0,1080,1350);bg.addColorStop(0,'#102c24');bg.addColorStop(.55,'#305440');bg.addColorStop(1,'#112b23');c.fillStyle=bg;c.fillRect(0,0,1080,1350);
   c.strokeStyle='#d3ad67';c.lineWidth=3;c.strokeRect(48,48,984,1254);c.lineWidth=1;c.strokeRect(62,62,956,1226);
-  c.save();c.translate(540,710);c.rotate(-.35);c.strokeStyle='#d3ad6770';
-  for(let i=0;i<3;i++){c.beginPath();c.ellipse(0,0,360+i*45,190+i*50,0,0,Math.PI*2);c.stroke();}c.restore();
-  c.fillStyle='#e4c78e';c.font='600 28px system-ui';c.fillText('KHALEEL’S CORNER',105,145);
-  c.save();c.translate(540,690);c.rotate(-.07);
-  c.fillStyle='#c59b55';c.fillRect(-285+14,-385+16,580,785);
-  const cover=c.createLinearGradient(-285,0,295,0);cover.addColorStop(0,'#1a3c2c');cover.addColorStop(.4,'#3b6248');cover.addColorStop(1,'#193b2a');c.fillStyle=cover;c.fillRect(-285,-385,580,785);
-  c.strokeStyle='#e5c680';c.lineWidth=3;c.strokeRect(-258,-357,526,729);c.lineWidth=1;c.strokeRect(-245,-344,500,703);
-  c.textAlign='center';c.fillStyle='#efd399';c.font='600 19px system-ui';c.fillText('KHALEEL’S CORNER',5,-305);
-  c.font='150px Georgia';c.fillText(year,5,-165);c.font='italic 68px Georgia';c.fillText('in Review',5,-95);
+  c.textAlign='center';c.fillStyle='#efd399';c.font='600 28px system-ui';c.fillText('KHALEEL’S CORNER',540,150);
+  c.font='150px Georgia';c.fillText(year,540,320);c.fillStyle='#fff2ce';c.font='italic 68px Georgia';c.fillText('in Review',540,405);
   const artwork=document.querySelector('.yb-book-illustration');
-  if(artwork?.complete&&artwork.naturalWidth){c.drawImage(artwork,-215,-55,430,430);c.strokeStyle='#e5c680';c.strokeRect(-215,-55,430,430);}
-  c.font='600 18px system-ui';c.fillText('THE CORNER YEARBOOK',5,395);c.restore();
-  c.fillStyle='#f4e7c9';c.font='italic 38px Georgia';c.fillText('A year of figuring things out.',105,1225);
+  if(artwork){try{await artwork.decode();if(artwork.naturalWidth){c.drawImage(artwork,215,455,650,650);c.strokeStyle='#e5c680';c.lineWidth=3;c.strokeRect(215,455,650,650);}}catch{}}
+  c.fillStyle='#ffe5aa';c.font='600 42px Georgia';c.fillText(document.body.dataset.author||'',540,1180,850);
+  c.fillStyle='#efd399';c.font='600 22px system-ui';c.fillText(document.body.dataset.coverLabel||'The year, with receipts.',540,1240,850);
   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));if(!blob){announce('Could not create the card.');return;}
   const file=new File([blob],'khaleels-corner-'+year+'.png',{type:'image/png'});
   if(url&&navigator.canShare?.({files:[file]})&&navigator.share){try{await navigator.share({files:[file],title:year+' in Review',...(url?{text:url}:{})});return;}catch(e){if(e.name==='AbortError')return;}}

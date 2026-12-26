@@ -3,24 +3,24 @@
   "enabled": false,
   "title": "2026 in Review",
   "subtitle": "A year of figuring things out",
-  "introduction": "Some years leave you with more questions than answers. 2026 gave this little corner a bit of everything, from love and Lagos wahala to the work of becoming. Before we turn the page, let’s look back.",
+  "introduction": "Some years leave you with more questions than answers. 2026 brought a bit of everything, from romance and city chaos to personal growth. Let's look back before turning the page.",
   "chapters": {
     "love": {
       "title": "Love, Lagos and everything in between",
-      "text": "Love is an interesting subject. Even more interesting when Lagos gets involved. These stories explored affection, expectations and the funny realities of finding connection."
+      "text": "Love is an interesting subject, especially when Lagos gets involved. These stories explored affection, expectations, and the funny realities of finding connection. My personal favourite from the bunch, THE GIRL IN MY DREAMS BE MAKING ME FALL ASLEEP, started as a quiet confession about overthinking. It’s really about the distance between imagining a connection and finding the courage to make one. There’s tenderness and humour in that gap."
     },
     "life": {
       "title": "Life, as it came",
-      "text": "Happiness. Time. Letting go. Self-worth. A reminder that none of us has everything figured out."
+      "text": "Happiness. Time. Letting go. Self-worth. A reminder that we’re all just learning as we go. Life has a way of teaching through the strangest lenses. These pieces looked at perspective, letting go, and the quiet lessons hiding in everyday things. My personal favourite, I know say \"NBMGTYWYGD\", but... Let it go!, still makes me smile—the day after I posted it, Korty made a similar video on TikTok, I dropped a screenshot in her comments, and the likes went wild."
     },
     "growth": {
       "title": "The business of becoming",
-      "text": "Ambition, discipline, patience and focus all found their way into these pages. Each story asks what it takes to turn intention into action."
+      "text": "Growth and ambition shaped these essays. My personal favourite, Don't Put All Your Eggs in One Basket, is the one I keep coming back to—it's the reminder that focus, not options, is what actually builds something."
     }
   },
-  "beyond": "I didn’t begin the year knowing exactly what I wanted this corner to become. I had thoughts to explore and stories to tell. Somewhere between drafts and published articles, this little corner began to take shape.",
+  "beyond": "I entered 2026 without a rigid blueprint—just thoughts to unpack and tales to share. Somewhere between rough drafts and published pieces, this space started finding its rhythm.",
   "note": "To everyone who stopped by to read, shared a link, sent a message, disagreed with an opinion or simply took a moment to engage with something published here, thank you.\n\nAnd to those who have been quietly reading without saying a word, I see you. Well, technically, I don’t. 😂 But you are appreciated all the same.",
-  "closing": "We don’t have everything figured out. We probably never will. But there’s always something to learn, something to improve and another story worth telling.\n\nHere’s to becoming a little better than we were yesterday. 🥂",
+  "closing": "May the year ahead bring us people who make us feel at home, work that feels worth doing, and enough surprises to keep us curious.\n\nThank you for spending part of your year here. From my corner to yours, cheers to 2027. 🥂",
   "captions": {
     "nothing-i-just-like-you": "A quiet moment of just sitting close, talking and enjoying the affection in the ordinary.",
     "love-for-lagos": "Finding love is hard enough. Lagos adds its own wonderfully complicated mathematics.",
@@ -45,7 +45,7 @@
     "enabled": true,
     "title": "Finesse Labs",
     "timing": "Looking towards 2027",
-    "introduction": "What if business and finance lessons came with characters, plot twists and a little Lagos wahala?\n\nFinesse Labs is an upcoming comic series exploring business, finance and accounting standards through stories. It’s for finance students, technology enthusiasts, business owners and anyone ready to take their personal finances seriously.",
+    "introduction": "Imagine learning money and business concepts through relatable characters, plot twists, and local everyday drama.\n\nFinesse Labs is an upcoming comic series exploring business, finance and accounting standards through stories. It’s for finance students, technology enthusiasts, business owners and anyone ready to take their personal finances seriously.",
     "topics": [
       "Business",
       "Finance",
@@ -54,5 +54,7 @@
       "Technology"
     ],
     "status": "In development · 2027 is a possibility, launch date to be confirmed"
-  }
+  },
+  "coverAuthor": "Ibrahim A. LATEEF",
+  "coverLabel": "The year, with receipts."
 }

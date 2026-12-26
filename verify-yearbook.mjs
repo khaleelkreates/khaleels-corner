@@ -36,4 +36,14 @@ const withoutFinesse=renderYearbook(posts,{...edition,finesse:{enabled:false}},{
 assert.ok(!withoutFinesse.includes('id="finesse-preview"'));
 const escapedFinesse=renderYearbook(posts,{...edition,finesse:{enabled:true,title:'<script>',topics:['<b>']}},{preview:true});
 assert.ok(escapedFinesse.includes('&lt;script&gt;')&&!escapedFinesse.includes('<script>'));
+const named=renderYearbook([{title:'Nothing. I Just Like You.',slug:'nothing-i-just-like-you',date:'2026-02-20',category:'Love & Lagos'},{title:'THE GIRL IN MY DREAMS BE MAKING ME FALL ASLEEP',slug:'the-girl-in-my-dreams',date:'2026-08-25',category:'Love & Lagos'}],edition,{preview:true});
+assert.ok(named.includes('Ibrahim A. LATEEF')&&named.includes('data-author="Ibrahim A. LATEEF"'));
+assert.ok(named.includes("2026 in Review | Khaleel's Corner")&&!named.includes('yb-first-pointer'));
+const loveSection=named.split('id="chapter-love"')[1].split('</section>')[0];
+assert.ok(loveSection.includes('/posts/nothing-i-just-like-you.html')&&loveSection.includes('yb-story'));
+assert.ok(!edition.chapters.love.text.includes('comments'));
+assert.ok(named.includes('/posts/the-girl-in-my-dreams.html'));
+const visualSlides=[...withAudio.matchAll(/<template data-yb-slide>([\s\S]*?)<\/template>/g)];
+assert.ok(visualSlides.length>3&&visualSlides.every(m=>m[1].includes('yb-slide-visual')));
+assert.ok(withAudio.includes('The year, with receipts.')&&withAudio.includes('data-cover-label='));
 console.log('PASS yearbook year filtering, chapters, escaping, preview, player and archive.');

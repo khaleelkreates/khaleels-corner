@@ -9,6 +9,8 @@ export const yearbookEdition=defineType({
   defineField({name:'year',title:'Publication year',type:'number',validation:r=>r.required().integer().min(2000).max(2100)}),
   defineField({name:'enabled',title:'Include in public build',type:'boolean',initialValue:false,description:'Publication also requires YEARBOOK_PUBLISH=true in the deployment environment.'}),
   defineField({name:'title',title:'Cover title',type:'string',validation:r=>r.required().max(90)}),
+  defineField({name:'coverLabel',title:'Cover label',type:'string',validation:r=>r.max(80)}),
+  defineField({name:'coverAuthor',title:'Name on the cover',type:'string',validation:r=>r.max(80)}),
   defineField({name:'subtitle',title:'Cover subtitle',type:'string',validation:r=>r.max(140)}),
   defineField({name:'introduction',title:'Opening introduction',type:'text',rows:5}),
   defineField({name:'chapters',title:'Chapter introductions',type:'object',fields:[chapter('love','Love & Lagos'),chapter('life','Life & perspective'),chapter('growth','Growth & ambition'),chapter('other','Other stories')]}),
