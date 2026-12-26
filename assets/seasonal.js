@@ -69,7 +69,10 @@ function render(c){
   const message=document.createElement('p');message.textContent=c.greeting;
   const close=button('Close','Close greeting',()=>dialog.close());
   dialog.append(heading,message,close);
-  const open=button('Read greeting','Read seasonal greeting',()=>dialog.showModal());open.className='seasonal-read';
+  const open=button('','Read seasonal greeting',()=>dialog.showModal());open.className='seasonal-read';
+  const desktopLabel=document.createElement('span');desktopLabel.className='seasonal-read-desktop';desktopLabel.textContent='Read greeting';
+  const mobileLabel=document.createElement('span');mobileLabel.className='seasonal-read-mobile';mobileLabel.textContent='Greeting';
+  open.append(desktopLabel,mobileLabel);
   inner.append(open);document.body.append(dialog);
  }
  if(c.dismissible!==false){
