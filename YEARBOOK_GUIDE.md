@@ -1,6 +1,6 @@
 # Corner yearbook
 
-The 2026 edition is a private local preview. The public site has no yearbook invitation or page until the publication steps below are deliberately completed.
+The 2026 edition is live at https://khaleelscorner.vercel.app/year-in-review/2026.html. Local previews remain available for editorial changes. Public editions require YEARBOOK_PUBLISH=true and an enabled, published edition.
 
 ## Preview locally
 
@@ -12,9 +12,9 @@ Edit yearbook/editorial-2026.json to revise the local copy, captions and note. R
 
 ## Writing Desk editing
 
-The local Studio schema includes Yearbook · Editions. It becomes available in the hosted Writing Desk after the website code is deployed. No yearbook document has been created or published by the preview build.
+The hosted Writing Desk includes Yearbook · Editions. The 2026 edition is published. Local preview builds do not create or publish documents.
 
-After deploying the schema, create one Yearbook edition per year. Enter the year, title, introduction, chapter text, captions matched by article slug, personal note and closing. Keep Include in public build off while reviewing. To seed the 2026 copy as an unpublished Sanity draft, run node yearbook/seed-draft.mjs 2026 from the checkout while signed in to the Sanity CLI. The command refuses to overwrite an existing draft or published edition. It writes only a draft and does not publish.
+For future years, create one Yearbook edition per year. Enter the year, title, introduction, chapter text, captions matched by article slug, personal note and closing. Keep Include in public build off while reviewing. To seed the 2026 copy as an unpublished Sanity draft, run node yearbook/seed-draft.mjs 2026 from the checkout while signed in to the Sanity CLI. The command refuses to overwrite an existing draft or published edition. It writes only a draft and does not publish.
 
 To preview the latest Studio draft locally, run npm run yearbook:preview -- --draft --year=2026. This uses the local Sanity CLI session to read drafts on the server. Credentials are never sent to the browser. Use --cms to read the published edition instead. The preview requires a single edition for the selected year.
 
